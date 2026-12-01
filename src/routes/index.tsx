@@ -253,8 +253,12 @@ function Index() {
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-primary">
               — Bandung, Indonesia · Open to work
             </p>
-            <h1 className="font-display text-5xl leading-none sm:text-6xl">
-              Mochamad Salman Ramadhan
+            <h1 className="font-display text-6xl leading-[0.85] sm:text-7xl md:text-[7rem] lg:text-[8rem]">
+              Mochamad
+              <br />
+              <span className="text-stroke">Salman</span>
+              <br />
+              Ramadhan
             </h1>
             <p className="mt-6 text-2xl font-semibold leading-snug text-foreground">
               Data Platform Engineer
