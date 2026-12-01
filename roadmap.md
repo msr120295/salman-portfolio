@@ -5,3 +5,4 @@
 - [x] Remove the yellow scrolling banner.
 - [x] Merge and expand the About description with the supplied profile and expertise.
 - [x] Check the updated page on desktop and mobile.
+- [x] Open the page at the top: drop a stale section hash and stop reload from restoring the old position.

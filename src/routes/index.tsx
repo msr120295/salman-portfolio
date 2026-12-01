@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import portrait from "@/assets/salman-portrait.png.asset.json";
 
@@ -211,6 +212,16 @@ function Index() {
   const navigate = useNavigate({ from: "/" });
   const shown = active === "all" ? projects : projects.filter((p) => p.type === active);
   const count = (f: ProjectFilter) => (f === "all" ? projects.length : projects.filter((p) => p.type === f).length);
+
+  // A section hash left in the address (e.g. an old #projects link) or a reload that
+  // restores the old position makes the page open mid-page, so every visit starts at the top.
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, []);
 
   return (
     <div className="grain min-h-screen overflow-x-hidden bg-background text-foreground">
