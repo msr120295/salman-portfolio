@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Portfolio content (experience, projects, skills) lives as constant arrays in src/routes/index.tsx; why: single-page site, no CMS needed.
+- Project filter lives in the URL search param ?type=real|poc; why: filtered views are shareable links.

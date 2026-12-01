@@ -1,7 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import portrait from "@/assets/salman-portrait.png.asset.json";
 
+type ProjectFilter = "all" | "real" | "poc";
+
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { type?: ProjectFilter } => {
+    const t = search["type"];
+    return t === "real" || t === "poc" ? { type: t } : {};
+  },
   head: () => ({
     meta: [
       { title: "Mochamad Salman Ramadhan — Data Platform Engineer" },
@@ -171,7 +177,19 @@ function SectionTitle({ n, title }: { n: string; title: string }) {
   );
 }
 
+const filters: [ProjectFilter, string][] = [
+  ["all", "All"],
+  ["real", "Real Project"],
+  ["poc", "Proof of Concept"],
+];
+
 function Index() {
+  const { type } = Route.useSearch();
+  const active: ProjectFilter = type ?? "all";
+  const navigate = useNavigate({ from: "/" });
+  const shown = active === "all" ? projects : projects.filter((p) => p.type === active);
+  const count = (f: ProjectFilter) => (f === "all" ? projects.length : projects.filter((p) => p.type === f).length);
+
   return (
     <div className="grain min-h-screen overflow-x-hidden bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
@@ -327,8 +345,27 @@ function Index() {
               <span className="flex items-center gap-2"><span className="h-3 w-3 bg-primary" /> Real project — delivered to client</span>
               <span className="flex items-center gap-2"><span className="h-3 w-3 border border-primary" /> Proof of concept</span>
             </div>
+            <div role="group" aria-label="Filter projects" className="mb-10 flex flex-wrap gap-3">
+              {filters.map(([f, label]) => (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={active === f}
+                  onClick={() =>
+                    navigate({ search: f === "all" ? {} : { type: f }, hash: "projects", resetScroll: false, replace: true })
+                  }
+                  className={
+                    active === f
+                      ? "bg-primary px-4 py-2 font-mono text-xs uppercase tracking-widest text-primary-foreground"
+                      : "border border-border px-4 py-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                  }
+                >
+                  {label} ({count(f)})
+                </button>
+              ))}
+            </div>
             <div className="grid gap-6 md:grid-cols-2">
-              {projects.map((p) => (
+              {shown.map((p) => (
                 <article key={p.name} className="group relative flex flex-col border border-border bg-background p-8 transition-all hover:-translate-y-1 hover:border-primary">
                   <div className="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest">
                     <span className="min-w-0 truncate text-primary">{p.client}</span>
