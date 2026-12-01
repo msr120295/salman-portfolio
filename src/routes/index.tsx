@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Mochamad Salman Ramadhan — Data Platform Engineer" },
       {
         property: "og:description",
-        content: "Fault-tolerant K8s, baremetal & distributed data pipelines for high-volume enterprise operations. Python, Docker, Kestra, Apache Iceberg, AI infra.",
+        content: "Fault-tolerant K8s, baremetal & distributed data pipelines for high-volume enterprise operations. Python, Docker, Kestra, Iceberg, infrastructure, Kubernetes.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -257,7 +257,7 @@ function Index() {
               Ramadhan
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Data Platform Engineer | Building Fault-Tolerant K8s, Baremetal &amp; Distributed Data Pipelines for High-Volume Enterprise Operations | Python • Docker • Kestra • Apache Iceberg • AI Infra | Technical Speaker
+              Data Platform Engineer | Building Fault-Tolerant K8s, Baremetal &amp; Distributed Data Pipelines for High-Volume Enterprise Operations | Python • Docker • Kestra • Iceberg • Infrastructure • Kubernetes | Technical Speaker
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#projects" className="bg-primary px-6 py-3 font-mono text-sm uppercase tracking-widest text-primary-foreground transition-transform hover:-translate-y-0.5">
