@@ -71,53 +71,94 @@ const experience = [
   {
     period: "Jul 2022 — Present",
     role: "Data Platform Engineer",
-    company: "PT. Tabel Data Informatika",
+    company: "PT. Tabel Data Informatika · Bandung, Hybrid",
     points: [
-      "Architected high-availability big data infrastructure on Kubernetes, Docker and Python.",
-      "Cut pipeline execution times with batching, Dask-based processing and GPU acceleration.",
-      "Standardized Kestra orchestration with refined retry logic and reusable templates.",
-      "Technical unblocker for Data Scientists, Analysts and DBAs.",
+      "Architected and maintained high-availability big data infrastructure utilizing Kubernetes, Docker, and Python, serving as the technical foundation for cross-functional data operations.",
+      "Optimized compute-heavy workloads and significantly reduced pipeline execution times by implementing batching strategies, Dask-based distributed processing, and GPU acceleration.",
+      "Engineered reliable workflow orchestration by optimizing Kestra, refining retry logic, and standardizing reusable templates across the organization.",
+      "Acted as the core technical unblocker for Data Scientists, Analysts, and DBAs by providing architectural guidance, code reviews, and performance tuning for complex data models.",
+      "Increased deployment consistency and system resilience across multiple environments by establishing scalable infrastructure configurations.",
     ],
   },
   {
-    period: "Dec 2021 — Jul 2025",
+    period: "Dec 2021 — Present (Project-based)",
     role: "Software Engineer (Data & Integration)",
-    company: "PT. Tabel Data Informatika",
+    company: "PT. Tabel Data Informatika · Bandung, Hybrid",
     points: [
-      "Led architecture refactoring and performance optimization for enterprise apps.",
-      "Reduced production maintenance bugs by 30% with scalable data flow patterns.",
-      "Mentored junior developers and enforced code review and test coverage.",
+      "Led architecture refactoring and performance optimization for enterprise applications, significantly improving system stability and processing efficiency.",
+      "Refactored legacy codebases to implement modern state management and scalable data flow patterns, reducing production maintenance bugs by 30%.",
+      "Collaborated cross-functionally with QA and product teams to ensure high-performance data delivery and seamless API integrations.",
+      "Mentored junior developers and enforced engineering best practices, including rigorous code reviews and automated test coverage.",
     ],
   },
   {
     period: "Jul 2021 — Dec 2021",
     role: "Software Engineer",
-    company: "Lazaros Technology",
-    points: ["Defined system architecture, data models and deployment strategies end to end."],
+    company: "Lazaros Technology · Bandung, Remote",
+    points: [
+      "Developed and optimized application architecture, focusing on efficient state management and seamless data integration.",
+      "Directed project planning and collaborated with team members to define system architecture, data models, and deployment strategies.",
+      "Managed the end-to-end deployment lifecycle, aligning releases with strict platform standards and best practices.",
+    ],
   },
   {
     period: "Jan 2021 — Apr 2021",
     role: "Software Developer",
-    company: "BTS.id — PT Intersolusi Teknologi Asia",
-    points: ["Built modular, component-based enterprise application with seamless API integration."],
+    company: "BTS.id — PT Intersolusi Teknologi Asia · Bandung, Hybrid",
+    points: [
+      "Contributed to the development of a dynamic enterprise application by designing modular, component-based architectures.",
+      "Coordinated closely with backend engineering teams to ensure seamless API integration, efficient data rendering, and optimal system compatibility.",
+      "Fostered clear communication and collaborative problem-solving in a fully remote environment to maintain project velocity.",
+    ],
   },
   {
-    period: "Mar 2020 — Oct 2020",
-    role: "Junior Programmer · Web Developer",
-    company: "PT. Torche Indonesia",
-    points: ["Migrated enterprise data from SQL Server to MongoDB with Talend, keeping 100% data integrity."],
+    period: "Jul 2020 — Oct 2020",
+    role: "Junior Programmer",
+    company: "PT. Torche Indonesia · Bandung, Hybrid",
+    points: [
+      "Assisted in the migration and transformation of enterprise data from Microsoft SQL Server to MongoDB as part of a system modernization project.",
+      "Utilized Talend Open Studio to automate ETL workflows, ensuring clean data transfers and preserving 100% data integrity across multiple datasets.",
+      "Supported database restructuring efforts by analyzing relational data models and converting them into NoSQL-compatible schemas.",
+      "Conducted data validation and integrity checks, minimizing errors during transition and improving post-migration query performance.",
+      "Collaborated with senior developers to troubleshoot and resolve transformation logic issues, accelerating migration timelines.",
+    ],
+  },
+  {
+    period: "Mar 2020 — Jul 2020",
+    role: "Web Developer",
+    company: "PT. Torche Indonesia · Bandung, Hybrid",
+    points: [
+      "Developed modular backend logic using PHP frameworks, enabling secure CRUD operations and structured database interactions for enterprise asset tracking.",
+    ],
   },
 ];
 
-const projects = [
-  { client: "Tempo", name: "Delta Lake on S3 · Databricks · Nutanix", tags: ["Delta Lake", "S3", "R&D"], year: "2026" },
-  { client: "BPJS TK", name: "Kafka Cluster Migration", tags: ["Kafka", "Python", "Migration"], year: "2026" },
-  { client: "Pegadaian", name: "Database Backup & Restore", tags: ["pgBackRest", "PostgreSQL"], year: "2025" },
-  { client: "Peruri", name: "End-to-End Big Data Pipeline", tags: ["Kubernetes", "Vector DB", "LLM"], year: "2025" },
-  { client: "KPU", name: "Big Data Pipeline & Election Policy Chatbot", tags: ["Elasticsearch", "LLM", "Docker"], year: "2024" },
-  { client: "Kemnaker", name: "Ministry of Manpower Database Replication", tags: ["PostgreSQL", "pglogical"], year: "2024" },
-  { client: "SETPRES", name: "Presidential Secretariat Platform", tags: ["Laravel", "VueJS", "Kubernetes"], year: "2023" },
-  { client: "Kemenkeu", name: "SQL Server → MongoDB Transformation", tags: ["Talend", "MongoDB"], year: "2020" },
+type Project = {
+  client: string;
+  name: string;
+  period: string;
+  type: "poc" | "real";
+  desc: string;
+  tags: string[];
+};
+
+// Newest first.
+const projects: Project[] = [
+  { client: "Tempo", name: "Delta Lake on S3 · Databricks · Nutanix", period: "Oct 2026", type: "poc", desc: "Evaluated a Delta Lake lakehouse on S3-compatible storage running on Nutanix infrastructure, integrated with Databricks.", tags: ["Delta Lake", "S3", "Databricks", "Nutanix"] },
+  { client: "BPJS TK", name: "Kafka Cluster Migration", period: "Oct 2026", type: "poc", desc: "End-to-end move of a Kafka cluster to another cluster while keeping data safe.", tags: ["Kafka", "Python", "Data Migration"] },
+  { client: "Pegadaian", name: "Database Backup & Restore", period: "Mar 2025", type: "poc", desc: "Proof of concept for automated database backup and restore systems.", tags: ["pgBackRest", "PostgreSQL", "SCSI Disk"] },
+  { client: "Peruri", name: "End-to-End Big Data Pipeline", period: "Jan 2025", type: "real", desc: "Big data pipeline covering a data warehouse, a chatbot agent and data migration.", tags: ["Kubernetes", "Vector DB", "LLM", "Python"] },
+  { client: "KPU", name: "Big Data Pipeline & Chatbot", period: "Jun 2024 — Dec 2024", type: "real", desc: "Built a big data pipeline and integrated an automated chatbot for the General Elections Commission.", tags: ["Docker", "Kubernetes", "Elasticsearch", "LLM"] },
+  { client: "KPU", name: "Chatbot for Election Policy Documents", period: "Jun 2024", type: "poc", desc: "Executed a data migration proof of concept for an end-to-end chatbot over election policy documents.", tags: ["Docker", "Kubernetes", "Elasticsearch", "LLM"] },
+  { client: "Kemnaker", name: "Ministry of Manpower Data Migration", period: "Jan 2024 — Apr 2024", type: "real", desc: "Migrated data from Alibaba Cloud to on-premise Nutanix infrastructure.", tags: ["PostgreSQL", "pglogical", "Nutanix"] },
+  { client: "SETPRES", name: "Presidential Palace Journalist App", period: "Jun 2023 — Nov 2023", type: "real", desc: "Developed a dedicated application for Presidential Palace journalists.", tags: ["Laravel", "VueJS", "Kubernetes", "Docker"] },
+  { client: "Internal R&D", name: "Big Data Research", period: "Jul 2022 — Present", type: "poc", desc: "Research on new tools and frameworks, exploring big data pipelines, orchestration and migration.", tags: ["Python", "Kubernetes", "Orchestration"] },
+  { client: "BNI 46", name: "BNI Agency App Features", period: "Mar 2022 — Jul 2022", type: "real", desc: "Bug fixing and feature additions for the BNI Agency mobile application.", tags: ["Kotlin", "Dart", "Flutter"] },
+  { client: "PT. Hasjrat Abadi", name: "App Maintenance & New Features", period: "Dec 2021 — Jul 2025", type: "real", desc: "Led architecture refactoring and performance optimization for the company's enterprise apps.", tags: ["Kotlin", "Dart", "Flutter"] },
+  { client: "Money Changer", name: "Currency Exchange App", period: "Jan 2021 — Mar 2021", type: "real", desc: "Developed a currency exchange application.", tags: ["VueJS 2", "JavaScript"] },
+  { client: "Kemenkeu", name: "SQL Server → MongoDB Transformation", period: "Jul 2020 — Oct 2020", type: "real", desc: "Migrated Ministry of Finance enterprise data from SQL Server to MongoDB with automated ETL.", tags: ["Talend", "SQL Server", "MongoDB"] },
+  { client: "PT. KAI Indonesia", name: "Inventory Web App", period: "Mar 2020 — Jul 2020", type: "real", desc: "Built secure CRUD backend logic for enterprise asset tracking.", tags: ["Laravel", "MySQL", "Google Maps API"] },
+  { client: "Company Event", name: "Event Management Website", period: "Jul 2019 — Dec 2019", type: "real", desc: "Developed an event management website for company seminars.", tags: ["PHP", "WordPress"] },
 ];
 
 function SectionTitle({ n, title }: { n: string; title: string }) {
@@ -282,14 +323,28 @@ function Index() {
         <section id="projects" className="border-t border-border bg-card/40 py-28">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle n="04" title="Projects" />
+            <div className="-mt-6 mb-10 flex flex-wrap gap-6 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              <span className="flex items-center gap-2"><span className="h-3 w-3 bg-primary" /> Real project — delivered to client</span>
+              <span className="flex items-center gap-2"><span className="h-3 w-3 border border-primary" /> Proof of concept</span>
+            </div>
             <div className="grid gap-6 md:grid-cols-2">
               {projects.map((p) => (
-                <article key={p.name} className="group relative border border-border bg-background p-8 transition-all hover:-translate-y-1 hover:border-primary">
-                  <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest">
-                    <span className="text-primary">{p.client}</span>
-                    <span className="text-muted-foreground">{p.year}</span>
+                <article key={p.name} className="group relative flex flex-col border border-border bg-background p-8 transition-all hover:-translate-y-1 hover:border-primary">
+                  <div className="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest">
+                    <span className="min-w-0 truncate text-primary">{p.client}</span>
+                    <span className="shrink-0 text-muted-foreground">{p.period}</span>
                   </div>
-                  <h3 className="mt-6 font-display text-4xl leading-none tracking-wide">{p.name}</h3>
+                  <span
+                    className={
+                      p.type === "real"
+                        ? "mt-5 self-start bg-primary px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-primary-foreground"
+                        : "mt-5 self-start border border-primary px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-primary"
+                    }
+                  >
+                    {p.type === "real" ? "Real project" : "Proof of concept"}
+                  </span>
+                  <h3 className="mt-4 font-display text-4xl leading-none tracking-wide">{p.name}</h3>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
                       <span key={t} className="bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{t}</span>
