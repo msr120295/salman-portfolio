@@ -14,12 +14,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Data Platform Engineer in Bandung building scalable big data infrastructure with Python, Kubernetes, Docker and Kestra.",
+          "Data Platform Engineer in Bandung building fault-tolerant Kubernetes, baremetal and distributed data pipelines for high-volume enterprise operations.",
       },
       { property: "og:title", content: "Mochamad Salman Ramadhan — Data Platform Engineer" },
       {
         property: "og:description",
-        content: "Scalable big data infrastructure, orchestration and distributed systems. 6+ years in IT.",
+        content: "Fault-tolerant K8s, baremetal & distributed data pipelines for high-volume enterprise operations. Python, Docker, Kestra, Apache Iceberg, AI infra.",
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,6 +45,21 @@ const stats = [
   ["15+", "Client projects"],
   ["30%", "Fewer production bugs"],
 ] as const;
+
+const ticker = [
+  "Python",
+  "Kubernetes",
+  "Docker",
+  "Kestra",
+  "Apache Iceberg",
+  "Dask",
+  "Kafka",
+  "PostgreSQL",
+  "MinIO",
+  "AI Infra",
+  "GPU",
+  "Nutanix",
+];
 
 const skills = [
   {
@@ -223,9 +238,19 @@ function Index() {
               <br />
               Ramadhan
             </h1>
-            <p className="mt-8 max-w-md text-lg text-muted-foreground">
-              Data Platform Engineer architecting scalable big data infrastructure, orchestration and distributed systems.
-            </p>
+            <div className="mt-8 max-w-xl border-l-2 border-primary pl-5">
+              <p className="font-display text-4xl leading-none tracking-wide">Data Platform Engineer</p>
+              <p className="mt-3 text-lg leading-snug text-muted-foreground">
+                Building Fault-Tolerant K8s, Baremetal &amp; Distributed Data Pipelines for High-Volume Enterprise
+                Operations
+              </p>
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+                Python • Docker • Kestra • Apache Iceberg • AI Infra
+              </p>
+              <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Technical Speaker
+              </p>
+            </div>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#projects" className="bg-primary px-6 py-3 font-mono text-sm uppercase tracking-widest text-primary-foreground transition-transform hover:-translate-y-0.5">
                 See my work
@@ -252,12 +277,20 @@ function Index() {
         </section>
 
         <div className="overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground">
-          <div className="flex gap-10 whitespace-nowrap font-display text-3xl tracking-wider">
-            {Array.from({ length: 2 }).flatMap((_, k) =>
-              ["Python", "Kubernetes", "Docker", "Kestra", "Dask", "Kafka", "PostgreSQL", "MinIO", "GPU", "Nutanix"].map((t) => (
-                <span key={`${k}-${t}`}>{t} ✦</span>
-              )),
-            )}
+          <div className="marquee-track">
+            {Array.from({ length: 2 }).map((_, k) => (
+              <div
+                key={k}
+                aria-hidden={k === 1}
+                className="flex shrink-0 items-center gap-10 pr-10 font-display text-3xl tracking-wider"
+              >
+                {ticker.map((t) => (
+                  <span key={`${k}-${t}`} className="shrink-0">
+                    {t} ✦
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 
