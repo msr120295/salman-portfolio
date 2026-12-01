@@ -24,6 +24,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: portrait.url },
+      { name: "twitter:image", content: portrait.url },
     ],
   }),
   component: Index,
@@ -31,6 +33,8 @@ export const Route = createFileRoute("/")({
 
 const EMAIL = "mochsalmanr.work@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/salman1295/";
+
+const heroTechnologies = ["Kubernetes", "Docker", "Linux", "Python", "SQL", "PostgreSQL", "Kestra", "ClickHouse"];
 
 const nav = [
   ["About", "#about"],
@@ -249,16 +253,25 @@ function Index() {
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-primary">
               — Bandung, Indonesia · Open to work
             </p>
-            <h1 className="font-display text-6xl leading-[0.85] sm:text-7xl md:text-[7rem] lg:text-[8rem]">
-              Mochamad
-              <br />
-              <span className="text-stroke">Salman</span>
-              <br />
-              Ramadhan
+            <h1 className="font-display text-5xl leading-none sm:text-6xl">
+              Mochamad Salman Ramadhan
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Data Platform Engineer | Building Fault-Tolerant K8s, Baremetal &amp; Distributed Data Pipelines for High-Volume Enterprise Operations | Python • Docker • Kestra • Iceberg • Infrastructure • Kubernetes | Technical Speaker
+            <p className="mt-6 text-2xl font-semibold leading-snug text-foreground">
+              Data Platform Engineer
             </p>
+            <p className="mt-3 text-base font-medium leading-relaxed text-foreground sm:text-lg">
+              Infrastructure · DevOps · Distributed Data Systems
+            </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              I specialize in designing, implementing, and operating enterprise data infrastructure and containerized platforms, covering the complete lifecycle from architecture and deployment to production monitoring and maintenance.
+            </p>
+            <ul aria-label="Key technologies" className="mt-5 flex flex-wrap gap-2">
+              {heroTechnologies.map((technology) => (
+                <li key={technology} className="rounded px-2.5 py-1 font-mono text-xs text-secondary-foreground bg-secondary">
+                  {technology}
+                </li>
+              ))}
+            </ul>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#projects" className="bg-primary px-6 py-3 font-mono text-sm uppercase tracking-widest text-primary-foreground transition-transform hover:-translate-y-0.5">
                 See my work
