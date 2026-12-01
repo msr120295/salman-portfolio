@@ -83,7 +83,12 @@ export const experience = [
       "Maintain deployed platforms and support client operations and cross-functional data teams.",
       "Develop reliable orchestration workflows, reusable infrastructure configurations, and deployment templates.",
     ],
-    technologies: ["Kubernetes", "Docker", "Python", "Kestra", "Dask", "Nutanix"],
+    technologies: [
+      "Kubernetes", "Docker", "Python", "Kestra", "Dask", "Nutanix",
+      "Pandas", "Polars", "pgBackRest", "pglogical", "Milvus", "Elasticsearch",
+      "OpenAI Agents SDK", "Ollama", "GPU", "Databricks", "S3", "Delta Lake",
+      "Data Lake", "Iceberg", "Polaris", "Keycloak", "Trino", "Synmetrix",
+    ],
     highlights: [
       "Optimized compute-heavy pipelines with batching, Dask-based distributed processing, and GPU acceleration.",
       "Improved workflow resilience and deployment consistency through retry logic and reusable Kestra templates.",
@@ -136,7 +141,7 @@ export const experience = [
       "Migrate and transform enterprise data from SQL Server to MongoDB using automated ETL workflows.",
       "Analyze relational models, restructure NoSQL schemas, validate data, and troubleshoot transformation logic with senior developers.",
     ],
-    technologies: ["Talend Open Studio", "SQL Server", "MongoDB"],
+    technologies: ["Talend Open Studio", "SQL Server", "MongoDB", "PHP"],
     highlights: [
       "Supported the Ministry of Finance data migration while preserving 100% data integrity across multiple datasets.",
     ],
