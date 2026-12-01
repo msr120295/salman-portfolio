@@ -53,47 +53,20 @@ const stats = [
 
 const skills = [
   {
-    title: "Data Engineering & Infrastructure",
-    items: [
-      "Data pipelines, ETL/ELT, data ingestion and data migration",
-      "Distributed processing, Dask-based workloads and batching strategies",
-      "Workflow orchestration (Kestra), scheduling patterns and reliability engineering",
-      "Architectural design for scalable, high-availability data platforms",
-    ],
+    title: "Infrastructure & Operating Systems",
+    items: ["Linux", "Docker", "Kubernetes", "Networking"],
   },
   {
-    title: "Containerization & Cloud-Native",
-    items: [
-      "Kubernetes (K8S) deployments, pods, scaling and configuration management",
-      "Docker images, containers and layered builds",
-      "Nutanix virtualization, cluster management and on-prem cloud",
-    ],
+    title: "Programming & Scripting",
+    items: ["Python", "Bash", "SQL"],
   },
   {
-    title: "Programming & Core Technologies",
-    items: ["Python (automation, data processing, APIs)", "SQL (analysis)", "Linux (Ubuntu/Rocky)", "Bash"],
+    title: "Data Infrastructure",
+    items: ["PostgreSQL", "ClickHouse", "Apache Kafka", "Apache Iceberg", "Kestra"],
   },
   {
-    title: "Databases & Storage Systems",
-    items: [
-      "Relational databases (PostgreSQL, SQL Server, MySQL)",
-      "NoSQL (MongoDB)",
-      "Object storage (S3-compatible systems)",
-      "Backup, restore and retention strategies",
-    ],
-  },
-  {
-    title: "GPU & High-Performance Compute",
-    items: ["GPU-accelerated processing", "Pipeline optimization for compute-heavy workloads"],
-  },
-  {
-    title: "Platform Engineering & DevOps",
-    items: [
-      "Git/GitHub and environment promotion",
-      "Infrastructure templates and reusable deployment configs",
-      "System monitoring, performance tuning and debugging",
-      "Technical documentation and cross-team enablement",
-    ],
+    title: "Platform & DevOps",
+    items: ["Container Orchestration", "Deployment", "Monitoring", "Troubleshooting", "Infrastructure Operations"],
   },
 ];
 
@@ -353,7 +326,7 @@ function Index() {
         <section id="skills" className="border-t border-border bg-card/40 py-28">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle n="03" title="Skills" />
-            <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-px bg-border sm:grid-cols-2">
               {skills.map((s, i) => (
                 <div key={s.title} className="group bg-background p-8 transition-colors hover:bg-card">
                   <div className="font-mono text-xs text-primary">0{i + 1}</div>
