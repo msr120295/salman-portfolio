@@ -63,28 +63,47 @@ const ticker = [
 
 const skills = [
   {
-    title: "Data Engineering",
-    items: ["ETL / ELT pipelines", "Dask distributed processing", "Kestra orchestration", "Data migration"],
+    title: "Data Engineering & Infrastructure",
+    items: [
+      "Data pipelines, ETL/ELT, data ingestion and data migration",
+      "Distributed processing, Dask-based workloads and batching strategies",
+      "Workflow orchestration (Kestra), scheduling patterns and reliability engineering",
+      "Architectural design for scalable, high-availability data platforms",
+    ],
   },
   {
-    title: "Cloud-Native",
-    items: ["Kubernetes", "Docker", "Nutanix virtualization", "On-prem cloud"],
+    title: "Containerization & Cloud-Native",
+    items: [
+      "Kubernetes (K8S) deployments, pods, scaling and configuration management",
+      "Docker images, containers and layered builds",
+      "Nutanix virtualization, cluster management and on-prem cloud",
+    ],
   },
   {
-    title: "Languages & Core",
-    items: ["Python", "SQL", "Bash", "Linux (Ubuntu / Rocky)"],
+    title: "Programming & Core Technologies",
+    items: ["Python (automation, data processing, APIs)", "SQL (analysis)", "Linux (Ubuntu/Rocky)", "Bash"],
   },
   {
-    title: "Storage",
-    items: ["PostgreSQL · MySQL · SQL Server", "MongoDB", "S3", "Kafka · Delta Lake"],
+    title: "Databases & Storage Systems",
+    items: [
+      "Relational databases (PostgreSQL, SQL Server, MySQL)",
+      "NoSQL (MongoDB)",
+      "Object storage (S3-compatible systems)",
+      "Backup, restore and retention strategies",
+    ],
   },
   {
-    title: "High-Performance",
-    items: ["GPU acceleration", "Batching strategies", "Performance tuning", "LLM deployment"],
+    title: "GPU & High-Performance Compute",
+    items: ["GPU-accelerated processing", "Pipeline optimization for compute-heavy workloads"],
   },
   {
-    title: "Platform & DevOps",
-    items: ["Git / GitHub", "Reusable infra templates", "Monitoring & debugging", "Technical training"],
+    title: "Platform Engineering & DevOps",
+    items: [
+      "Git/GitHub and environment promotion",
+      "Infrastructure templates and reusable deployment configs",
+      "System monitoring, performance tuning and debugging",
+      "Technical documentation and cross-team enablement",
+    ],
   },
 ];
 
