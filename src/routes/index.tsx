@@ -286,15 +286,6 @@ function Index() {
               <p>
                 My approach goes beyond maintaining systems; I actively optimize them. I bring deep, hands-on expertise in distributed computing with Dask and GPU-accelerated workloads to break system bottlenecks and drastically reduce processing times for compute-heavy pipelines.
               </p>
-              <div className="border-t border-border pt-6">
-                <h3 className="mb-4 font-display text-3xl text-foreground">Core Expertise</h3>
-                <ul className="space-y-4 text-base leading-relaxed">
-                  <li><span className="font-medium text-foreground">Platform Architecture:</span> Designing high-availability, containerized infrastructure for massive, terabyte-scale datasets.</li>
-                  <li><span className="font-medium text-foreground">Orchestration &amp; Reliability:</span> Engineering resilient workflow automation with deep observability and zero-data-loss principles.</li>
-                  <li><span className="font-medium text-foreground">Performance Tuning:</span> Optimizing distributed processing and hardware-accelerated GPU workloads to maximize compute efficiency.</li>
-                  <li><span className="font-medium text-foreground">Technical Leadership:</span> Driving architectural strategy, standardizing deployment patterns, and mentoring cross-functional engineering teams.</li>
-                </ul>
-              </div>
               <p>
                 Beyond the architecture, I am deeply invested in the tech community. As an active technical speaker and mentor, I frequently share insights on modern orchestration, Kubernetes pragmatism, and platform engineering to help others build sustainable, future-proof infrastructures.
               </p>
@@ -310,9 +301,33 @@ function Index() {
           </div>
         </section>
 
+        <section id="core-expertise" className="border-t border-border py-28">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionTitle n="02" title="Core Expertise" />
+            <ul className="grid gap-x-12 gap-y-8 text-base leading-relaxed text-muted-foreground md:grid-cols-2">
+              <li className="border-t border-border pt-6">
+                <h3 className="mb-3 font-display text-3xl text-foreground">Platform Architecture</h3>
+                <p>Designing high-availability, containerized infrastructure for massive, terabyte-scale datasets.</p>
+              </li>
+              <li className="border-t border-border pt-6">
+                <h3 className="mb-3 font-display text-3xl text-foreground">Orchestration &amp; Reliability</h3>
+                <p>Engineering resilient workflow automation with deep observability and zero-data-loss principles.</p>
+              </li>
+              <li className="border-t border-border pt-6">
+                <h3 className="mb-3 font-display text-3xl text-foreground">Performance Tuning</h3>
+                <p>Optimizing distributed processing and hardware-accelerated GPU workloads to maximize compute efficiency.</p>
+              </li>
+              <li className="border-t border-border pt-6">
+                <h3 className="mb-3 font-display text-3xl text-foreground">Technical Leadership</h3>
+                <p>Driving architectural strategy, standardizing deployment patterns, and mentoring cross-functional engineering teams.</p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
         <section id="skills" className="border-t border-border bg-card/40 py-28">
           <div className="mx-auto max-w-6xl px-6">
-            <SectionTitle n="02" title="Skills" />
+            <SectionTitle n="03" title="Skills" />
             <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
               {skills.map((s, i) => (
                 <div key={s.title} className="group bg-background p-8 transition-colors hover:bg-card">
@@ -330,7 +345,7 @@ function Index() {
         </section>
 
         <section id="experience" className="mx-auto max-w-6xl px-6 py-28">
-          <SectionTitle n="03" title="Experience" />
+          <SectionTitle n="04" title="Experience" />
           <div className="divide-y divide-border border-y border-border">
             {experience.map((e) => (
               <div key={e.role + e.period} className="grid gap-4 py-8 md:grid-cols-[200px_1fr]">
@@ -367,7 +382,7 @@ function Index() {
 
         <section id="projects" className="border-t border-border bg-card/40 py-28">
           <div className="mx-auto max-w-6xl px-6">
-            <SectionTitle n="04" title="Projects" />
+            <SectionTitle n="05" title="Projects" />
             <div className="-mt-6 mb-10 flex flex-wrap gap-6 font-mono text-xs uppercase tracking-widest text-muted-foreground">
               <span className="flex items-center gap-2"><span className="h-3 w-3 bg-primary" /> Real project — delivered to client</span>
               <span className="flex items-center gap-2"><span className="h-3 w-3 border border-primary" /> Proof of concept</span>
@@ -421,7 +436,7 @@ function Index() {
         </section>
 
         <section id="contact" className="mx-auto max-w-6xl px-6 py-32 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">05 — Contact</p>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-primary">06 — Contact</p>
           <h2 className="mt-6 font-display text-6xl leading-[0.9] md:text-[8rem]">
             Let's build <span className="text-stroke">something</span> solid.
           </h2>
