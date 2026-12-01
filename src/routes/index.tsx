@@ -189,13 +189,6 @@ const projects: Project[] = [
   { client: "PT. Insan Inspirasi Indonesia", name: "Event Management Website", period: "Jul 2019 — Dec 2019", type: "real", desc: "Developed an event management website for company seminars.", tags: ["PHP", "WordPress"] },
 ];
 
-const featuredProjectNames = new Set([
-  "Delta Lake on S3 · Databricks · Nutanix",
-  "Kafka Cluster Migration",
-  "Database Backup & Restore",
-  "E2E Data Migration (Product)",
-]);
-
 function SectionTitle({ n, title }: { n: string; title: string }) {
   return (
     <div className="mb-12 flex items-end gap-4">
@@ -453,9 +446,8 @@ function Index() {
                 </button>
               ))}
             </div>
-            <h3 className="mb-6 font-display text-4xl">Featured Engineering Projects</h3>
             <div className="grid gap-6 md:grid-cols-2">
-              {shown.filter((p) => featuredProjectNames.has(p.name)).map((p) => (
+              {shown.map((p) => (
                 <article key={p.name} className="group relative flex flex-col border border-border bg-background p-8 transition-all hover:-translate-y-1 hover:border-primary">
                   <div className="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest">
                     <span className="min-w-0 truncate text-primary">{p.client}</span>
@@ -470,7 +462,7 @@ function Index() {
                   >
                     {p.type === "real" ? "Real project" : "Proof of concept"}
                   </span>
-                  <h3 className="mt-4 font-display text-4xl leading-none tracking-wide">{p.client === "Tempo" ? "Enterprise Data Lake" : p.name === "E2E Data Migration (Product)" ? "Data Migration Platform" : p.name}</h3>
+                  <h3 className="mt-4 font-display text-4xl leading-none tracking-wide">{p.name}</h3>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
@@ -480,31 +472,6 @@ function Index() {
                 </article>
               ))}
             </div>
-            {shown.filter((p) => !featuredProjectNames.has(p.name)).length > 0 && (
-              <details key={active} className="mt-12 border-y border-border">
-                <summary className="cursor-pointer py-6 font-display text-3xl text-foreground marker:text-primary">
-                  Other Projects <span className="ml-3 font-mono text-sm text-muted-foreground">({shown.filter((p) => !featuredProjectNames.has(p.name)).length})</span>
-                </summary>
-                <div className="divide-y divide-border">
-                  {shown.filter((p) => !featuredProjectNames.has(p.name)).map((p) => (
-                    <article key={p.name} className="grid gap-4 py-6 md:grid-cols-[180px_1fr]">
-                      <div className="font-mono text-xs leading-relaxed text-muted-foreground">
-                        <p>{p.period}</p>
-                        <p className="mt-2 text-primary">{p.type === "real" ? "Real project" : "Proof of concept"}</p>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-mono text-xs text-primary">{p.client}</p>
-                        <h4 className="mt-2 font-display text-2xl">{p.name}</h4>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {p.tags.map((tag) => <span key={tag} className="bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{tag}</span>)}
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </details>
-            )}
           </div>
         </section>
 

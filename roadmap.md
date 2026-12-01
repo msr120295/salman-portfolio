@@ -10,4 +10,4 @@
 - [ ] Add proficiency labels after Salman provides the level for each skill.
 - [x] Standardize Experience entries and clarify concurrent TDI assignments while preserving employment dates.
 - [x] Complete the Lazaros technology list with the tools confirmed by Salman.
-- [x] Feature four engineering projects and retain the remaining projects in a collapsible list with Real/POC filtering.
+- [x] Restore the original full project card list with Real/POC filtering.
