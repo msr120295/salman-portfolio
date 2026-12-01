@@ -46,21 +46,6 @@ const stats = [
   ["30%", "Fewer production bugs"],
 ] as const;
 
-const ticker = [
-  "Python",
-  "Kubernetes",
-  "Docker",
-  "Kestra",
-  "Apache Iceberg",
-  "Dask",
-  "Delta Lake",
-  "PostgreSQL",
-  "S3",
-  "AI Infra",
-  "GPU",
-  "Nutanix",
-];
-
 const skills = [
   {
     title: "Data Engineering & Infrastructure",
@@ -248,28 +233,18 @@ function Index() {
         <section id="top" className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-32 md:grid-cols-[1.2fr_1fr] md:pt-40">
           <div className="relative z-10">
             <p className="mb-6 font-mono text-xs uppercase tracking-[0.3em] text-primary">
-              — Bandung, Indonesia · Available for projects
+              — Bandung, Indonesia · Open to work
             </p>
-            <h1 className="font-display text-7xl leading-[0.85] md:text-[9rem]">
+            <h1 className="font-display text-6xl leading-[0.85] sm:text-7xl md:text-[7rem] lg:text-[8rem]">
               Mochamad
               <br />
               <span className="text-stroke">Salman</span>
               <br />
               Ramadhan
             </h1>
-            <div className="mt-8 max-w-xl border-l-2 border-primary pl-5">
-              <p className="font-display text-4xl leading-none tracking-wide">Data Platform Engineer</p>
-              <p className="mt-3 text-lg leading-snug text-muted-foreground">
-                Building Fault-Tolerant K8s, Baremetal &amp; Distributed Data Pipelines for High-Volume Enterprise
-                Operations
-              </p>
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                Python • Docker • Kestra • Apache Iceberg • AI Infra
-              </p>
-              <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                Technical Speaker
-              </p>
-            </div>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Data Platform Engineer | Building Fault-Tolerant K8s, Baremetal &amp; Distributed Data Pipelines for High-Volume Enterprise Operations | Python • Docker • Kestra • Apache Iceberg • AI Infra | Technical Speaker
+            </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#projects" className="bg-primary px-6 py-3 font-mono text-sm uppercase tracking-widest text-primary-foreground transition-transform hover:-translate-y-0.5">
                 See my work
@@ -295,33 +270,33 @@ function Index() {
           </div>
         </section>
 
-        <div className="overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground">
-          <div className="marquee-track">
-            {Array.from({ length: 2 }).map((_, k) => (
-              <div
-                key={k}
-                aria-hidden={k === 1}
-                className="flex shrink-0 items-center gap-10 pr-10 font-display text-3xl tracking-wider"
-              >
-                {ticker.map((t) => (
-                  <span key={`${k}-${t}`} className="shrink-0">
-                    {t} ✦
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <section id="about" className="mx-auto max-w-6xl px-6 py-28">
+        <section id="about" className="mx-auto max-w-6xl border-t border-border px-6 py-28">
           <SectionTitle n="01" title="About" />
-          <div className="grid gap-12 md:grid-cols-[1.4fr_1fr]">
+          <div className="grid items-start gap-12 md:grid-cols-[1.4fr_1fr]">
             <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                I design the foundational architectures that keep data systems <span className="text-foreground">scalable, resilient and aligned with business needs</span>. With over 6 years in IT and 3+ focused on complex data infrastructure, I build cloud-native, containerized platforms that let Data Scientists, Analysts and DBAs work without friction.
+                I am a Data Platform Engineer specializing in architecting <span className="text-foreground">fault-tolerant big data infrastructure and distributed systems</span> for high-volume enterprise data operations.
               </p>
               <p>
-                Across government, banking and media clients, I've modernized legacy data platforms into future-proof infrastructure — and I love sharing what I learn through public speaking and technical training on orchestration and platform engineering.
+                With over 6 years in IT—and a dedicated focus on complex data infrastructure—I engineer the technical foundations that keep systems resilient, scalable, and aligned with business growth. Across government, banking, and media clients, I have modernized legacy data platforms into sustainable, future-ready infrastructure.
+              </p>
+              <p>
+                I lead the architectural execution of cloud-native, containerized data platforms, building self-serve, high-performance environments with Python, Kubernetes, Docker, and Kestra that reduce friction for Data Scientists, Analysts, and DBAs.
+              </p>
+              <p>
+                My approach goes beyond maintaining systems; I actively optimize them. I bring deep, hands-on expertise in distributed computing with Dask and GPU-accelerated workloads to break system bottlenecks and drastically reduce processing times for compute-heavy pipelines.
+              </p>
+              <div className="border-t border-border pt-6">
+                <h3 className="mb-4 font-display text-3xl text-foreground">Core Expertise</h3>
+                <ul className="space-y-4 text-base leading-relaxed">
+                  <li><span className="font-medium text-foreground">Platform Architecture:</span> Designing high-availability, containerized infrastructure for massive, terabyte-scale datasets.</li>
+                  <li><span className="font-medium text-foreground">Orchestration &amp; Reliability:</span> Engineering resilient workflow automation with deep observability and zero-data-loss principles.</li>
+                  <li><span className="font-medium text-foreground">Performance Tuning:</span> Optimizing distributed processing and hardware-accelerated GPU workloads to maximize compute efficiency.</li>
+                  <li><span className="font-medium text-foreground">Technical Leadership:</span> Driving architectural strategy, standardizing deployment patterns, and mentoring cross-functional engineering teams.</li>
+                </ul>
+              </div>
+              <p>
+                Beyond the architecture, I am deeply invested in the tech community. As an active technical speaker and mentor, I frequently share insights on modern orchestration, Kubernetes pragmatism, and platform engineering to help others build sustainable, future-proof infrastructures.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-px bg-border">
