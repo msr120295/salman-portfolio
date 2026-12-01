@@ -70,7 +70,7 @@ const skills = [
   },
 ];
 
-const experience = [
+export const experience = [
   {
     period: "Jul 2022 — Present",
     role: "Data Platform Engineer",
@@ -90,10 +90,10 @@ const experience = [
     ],
   },
   {
-    period: "Dec 2021 — Present",
+    period: "Dec 2021 — Jul 2025",
     role: "Software Engineer (Data & Integration)",
     company: "PT. Tabel Data Informatika · Bandung, Hybrid",
-    note: "Project-based assignments; concurrent with the Data Platform Engineer role from July 2022.",
+    note: "Project-based assignments; concurrent with the Data Platform Engineer role from July 2022 to July 2025.",
     points: [
       "Refactor enterprise application architecture, state management, and data flows to improve stability and processing efficiency.",
       "Collaborate with QA and product teams on API integrations and releases, and mentor junior developers through code reviews and testing.",
