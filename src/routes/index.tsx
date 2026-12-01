@@ -306,19 +306,13 @@ function Index() {
           <div className="grid items-start gap-12 md:grid-cols-[1.4fr_1fr]">
             <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                I am a Data Platform Engineer specializing in architecting <span className="text-foreground">fault-tolerant big data infrastructure and distributed systems</span> for high-volume enterprise data operations.
+                I'm a Data Platform Engineer with a background in software development, infrastructure engineering, and DevOps. Throughout my career, I've transitioned across different engineering disciplines, developing a broad understanding of how applications, infrastructure, and data platforms work together.
               </p>
               <p>
-                With over 6 years in IT—and a dedicated focus on complex data infrastructure—I engineer the technical foundations that keep systems resilient, scalable, and aligned with business growth. Across government, banking, and media clients, I have modernized legacy data platforms into sustainable, future-ready infrastructure.
+                My current focus is enterprise data infrastructure and platform operations. I work across the engineering lifecycle, from researching technologies and designing architecture to implementing infrastructure, monitoring production workloads, troubleshooting incidents, and maintaining deployed systems.
               </p>
               <p>
-                I lead the architectural execution of cloud-native, containerized data platforms, building self-serve, high-performance environments with Python, Kubernetes, Docker, and Kestra that reduce friction for Data Scientists, Analysts, and DBAs.
-              </p>
-              <p>
-                My approach goes beyond maintaining systems; I actively optimize them. I bring deep, hands-on expertise in distributed computing with Dask and GPU-accelerated workloads to break system bottlenecks and drastically reduce processing times for compute-heavy pipelines.
-              </p>
-              <p>
-                Beyond the architecture, I am deeply invested in the tech community. As an active technical speaker and mentor, I frequently share insights on modern orchestration, Kubernetes pragmatism, and platform engineering to help others build sustainable, future-proof infrastructures.
+                I enjoy solving infrastructure challenges, building reliable systems, and continuously improving the way engineering platforms are designed, deployed, and operated.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-px bg-border">
