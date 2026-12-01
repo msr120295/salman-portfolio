@@ -397,7 +397,7 @@ function Index() {
                   type="button"
                   aria-pressed={active === f}
                   onClick={() =>
-                    navigate({ search: f === "all" ? {} : { type: f }, hash: "projects", resetScroll: false, replace: true })
+                    navigate({ search: f === "all" ? {} : { type: f }, resetScroll: false, replace: true })
                   }
                   className={
                     active === f
