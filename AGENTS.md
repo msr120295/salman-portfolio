@@ -31,3 +31,4 @@ use the editor.
 
 - Portfolio content (experience, projects, skills) lives as constant arrays in src/routes/index.tsx; why: single-page site, no CMS needed.
 - Project filter lives in the URL search param ?type=real|poc; why: filtered views are shareable links.
+- Featured project selection references existing project names in the page; why: featured and archived views share one source of project details.
