@@ -331,20 +331,20 @@ function Index() {
             <SectionTitle n="02" title="Core Expertise" />
             <ul className="grid gap-x-12 gap-y-8 text-base leading-relaxed text-muted-foreground md:grid-cols-2">
               <li className="border-t border-border pt-6">
-                <h3 className="mb-3 font-display text-3xl text-foreground">Platform Architecture</h3>
-                <p>Designing high-availability, containerized infrastructure for massive, terabyte-scale datasets.</p>
+                <h3 className="mb-3 font-display text-3xl text-foreground">Infrastructure Engineering</h3>
+                <p>Designing and implementing infrastructure environments to support enterprise applications and data workloads.</p>
               </li>
               <li className="border-t border-border pt-6">
-                <h3 className="mb-3 font-display text-3xl text-foreground">Orchestration &amp; Reliability</h3>
-                <p>Engineering resilient workflow automation with deep observability and zero-data-loss principles.</p>
+                <h3 className="mb-3 font-display text-3xl text-foreground">Container Orchestration</h3>
+                <p>Deploying and managing containerized workloads using Docker and Kubernetes.</p>
               </li>
               <li className="border-t border-border pt-6">
-                <h3 className="mb-3 font-display text-3xl text-foreground">Performance Tuning</h3>
-                <p>Optimizing distributed processing and hardware-accelerated GPU workloads to maximize compute efficiency.</p>
+                <h3 className="mb-3 font-display text-3xl text-foreground">Production Operations</h3>
+                <p>Monitoring infrastructure, troubleshooting production incidents, and maintaining platform availability.</p>
               </li>
               <li className="border-t border-border pt-6">
-                <h3 className="mb-3 font-display text-3xl text-foreground">Technical Leadership</h3>
-                <p>Driving architectural strategy, standardizing deployment patterns, and mentoring cross-functional engineering teams.</p>
+                <h3 className="mb-3 font-display text-3xl text-foreground">Data Platform Engineering</h3>
+                <p>Implementing and maintaining data infrastructure, orchestration workflows, and distributed data processing environments.</p>
               </li>
             </ul>
           </div>
