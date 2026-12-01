@@ -142,13 +142,23 @@ body { font-family: var(--font-sans); }
   -webkit-text-stroke: 1.5px var(--foreground);
 }
 
-.carousel-track {
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
   display: flex;
-  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  width: max-content;
+  animation: marquee 32s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    transition: none;
+  .marquee-track {
+    animation: none;
   }
 }

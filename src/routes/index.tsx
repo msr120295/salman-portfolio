@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import portrait from "@/assets/salman-portrait.png.asset.json";
 
@@ -193,74 +192,6 @@ function SectionTitle({ n, title }: { n: string; title: string }) {
   );
 }
 
-const arrowCls =
-  "grid size-10 shrink-0 place-items-center border border-primary-foreground/40 font-mono text-lg transition-colors hover:border-primary-foreground hover:bg-primary-foreground hover:text-primary";
-
-function SkillCarousel() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const total = ticker.length;
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setIndex((p) => (p + 1) % total), 2200);
-    return () => clearInterval(id);
-  }, [paused, total]);
-
-  const step = (dir: number) => setIndex((p) => (p + dir + total) % total);
-
-  return (
-    <div
-      className="border-y border-border bg-primary py-6 text-primary-foreground"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-6">
-        <button type="button" onClick={() => step(-1)} aria-label="Previous skill" className={arrowCls}>
-          ←
-        </button>
-        <div className="relative flex-1 overflow-hidden" aria-roledescription="carousel" aria-label="Tech stack">
-          <div className="carousel-track" style={{ transform: `translateX(-${index * 100}%)` }}>
-            {ticker.map((t) => (
-              <div
-                key={t}
-                className="flex min-w-full shrink-0 items-center justify-center gap-4 font-display text-4xl tracking-wider md:text-6xl"
-              >
-                <span>{t}</span>
-                <span aria-hidden className="text-xl opacity-60 md:text-2xl">
-                  ✦
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <button type="button" onClick={() => step(1)} aria-label="Next skill" className={arrowCls}>
-          →
-        </button>
-      </div>
-      <div className="mx-auto mt-4 flex max-w-6xl items-center justify-center gap-4 px-6">
-        <span className="font-mono text-[10px] uppercase tracking-widest opacity-70">
-          {String(index + 1).padStart(2, "0")} / {total}
-        </span>
-        <div className="flex items-center gap-1.5">
-          {ticker.map((t, k) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setIndex(k)}
-              aria-label={`Show ${t}`}
-              aria-current={k === index}
-              className={`h-2 transition-all ${k === index ? "w-6 bg-primary-foreground" : "w-2 bg-primary-foreground/30 hover:bg-primary-foreground/60"}`}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const filters: [ProjectFilter, string][] = [
   ["all", "All"],
   ["real", "Real Project"],
@@ -345,7 +276,23 @@ function Index() {
           </div>
         </section>
 
-        <SkillCarousel />
+        <div className="overflow-hidden border-y border-border bg-primary py-4 text-primary-foreground">
+          <div className="marquee-track">
+            {Array.from({ length: 2 }).map((_, k) => (
+              <div
+                key={k}
+                aria-hidden={k === 1}
+                className="flex shrink-0 items-center gap-10 pr-10 font-display text-3xl tracking-wider"
+              >
+                {ticker.map((t) => (
+                  <span key={`${k}-${t}`} className="shrink-0">
+                    {t} ✦
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         <section id="about" className="mx-auto max-w-6xl px-6 py-28">
           <SectionTitle n="01" title="About" />
