@@ -75,23 +75,33 @@ const experience = [
     period: "Jul 2022 — Present",
     role: "Data Platform Engineer",
     company: "PT. Tabel Data Informatika · Bandung, Hybrid",
+    note: "Primary data platform role; concurrent project-based software engineering assignments are listed separately below.",
     points: [
-      "Architected and maintained high-availability big data infrastructure utilizing Kubernetes, Docker, and Python, serving as the technical foundation for cross-functional data operations.",
-      "Optimized compute-heavy workloads and significantly reduced pipeline execution times by implementing batching strategies, Dask-based distributed processing, and GPU acceleration.",
-      "Engineered reliable workflow orchestration by optimizing Kestra, refining retry logic, and standardizing reusable templates across the organization.",
-      "Acted as the core technical unblocker for Data Scientists, Analysts, and DBAs by providing architectural guidance, code reviews, and performance tuning for complex data models.",
-      "Increased deployment consistency and system resilience across multiple environments by establishing scalable infrastructure configurations.",
+      "Research technologies and design infrastructure architecture for enterprise data workloads.",
+      "Implement and deploy infrastructure across environments, including Kubernetes and Docker workloads.",
+      "Operate containerized platforms, monitor production workloads, and troubleshoot infrastructure and processing issues.",
+      "Maintain deployed platforms and support client operations and cross-functional data teams.",
+      "Develop reliable orchestration workflows, reusable infrastructure configurations, and deployment templates.",
+    ],
+    technologies: ["Kubernetes", "Docker", "Python", "Kestra", "Dask", "Nutanix"],
+    highlights: [
+      "Optimized compute-heavy pipelines with batching, Dask-based distributed processing, and GPU acceleration.",
+      "Improved workflow resilience and deployment consistency through retry logic and reusable Kestra templates.",
     ],
   },
   {
-    period: "Dec 2021 — Present (Project-based)",
+    period: "Dec 2021 — Present",
     role: "Software Engineer (Data & Integration)",
     company: "PT. Tabel Data Informatika · Bandung, Hybrid",
+    note: "Project-based assignments; concurrent with the Data Platform Engineer role from July 2022.",
     points: [
-      "Led architecture refactoring and performance optimization for enterprise applications, significantly improving system stability and processing efficiency.",
-      "Refactored legacy codebases to implement modern state management and scalable data flow patterns, reducing production maintenance bugs by 30%.",
-      "Collaborated cross-functionally with QA and product teams to ensure high-performance data delivery and seamless API integrations.",
-      "Mentored junior developers and enforced engineering best practices, including rigorous code reviews and automated test coverage.",
+      "Refactor enterprise application architecture, state management, and data flows to improve stability and processing efficiency.",
+      "Collaborate with QA and product teams on API integrations and releases, and mentor junior developers through code reviews and testing.",
+    ],
+    technologies: ["Kotlin", "Dart", "Flutter", "Android", "iOS"],
+    highlights: [
+      "Reduced production maintenance bugs by 30% through legacy codebase refactoring.",
+      "Delivered maintenance and feature improvements for BNI Agency and PT. Hasjrat Abadi applications.",
     ],
   },
   {
@@ -99,9 +109,12 @@ const experience = [
     role: "Software Engineer",
     company: "Lazaros Technology · Bandung, Remote",
     points: [
-      "Developed and optimized application architecture, focusing on efficient state management and seamless data integration.",
-      "Directed project planning and collaborated with team members to define system architecture, data models, and deployment strategies.",
-      "Managed the end-to-end deployment lifecycle, aligning releases with strict platform standards and best practices.",
+      "Develop and optimize application architecture, state management, and data integration.",
+      "Collaborate on project planning, system architecture, data models, and deployment strategy.",
+    ],
+    technologies: ["Dart", "Flutter", "Android", "iOS", "Android Studio", "Xcode"],
+    highlights: [
+      "Managed the end-to-end deployment lifecycle in alignment with platform standards and release practices.",
     ],
   },
   {
@@ -109,21 +122,23 @@ const experience = [
     role: "Software Developer",
     company: "BTS.id — PT Intersolusi Teknologi Asia · Bandung, Hybrid",
     points: [
-      "Contributed to the development of a dynamic enterprise application by designing modular, component-based architectures.",
-      "Coordinated closely with backend engineering teams to ensure seamless API integration, efficient data rendering, and optimal system compatibility.",
-      "Fostered clear communication and collaborative problem-solving in a fully remote environment to maintain project velocity.",
+      "Develop modular application components and coordinate with backend engineers on API integration and data rendering.",
+      "Collaborate remotely to resolve compatibility issues and keep delivery on track.",
     ],
+    technologies: ["VueJS 2", "JavaScript", "Angular"],
+    highlights: ["Contributed to the development of a currency exchange application."],
   },
   {
     period: "Jul 2020 — Oct 2020",
     role: "Junior Programmer",
     company: "PT. Torche Indonesia · Bandung, Hybrid",
     points: [
-      "Assisted in the migration and transformation of enterprise data from Microsoft SQL Server to MongoDB as part of a system modernization project.",
-      "Utilized Talend Open Studio to automate ETL workflows, ensuring clean data transfers and preserving 100% data integrity across multiple datasets.",
-      "Supported database restructuring efforts by analyzing relational data models and converting them into NoSQL-compatible schemas.",
-      "Conducted data validation and integrity checks, minimizing errors during transition and improving post-migration query performance.",
-      "Collaborated with senior developers to troubleshoot and resolve transformation logic issues, accelerating migration timelines.",
+      "Migrate and transform enterprise data from SQL Server to MongoDB using automated ETL workflows.",
+      "Analyze relational models, restructure NoSQL schemas, validate data, and troubleshoot transformation logic with senior developers.",
+    ],
+    technologies: ["Talend Open Studio", "SQL Server", "MongoDB"],
+    highlights: [
+      "Supported the Ministry of Finance data migration while preserving 100% data integrity across multiple datasets.",
     ],
   },
   {
@@ -131,8 +146,10 @@ const experience = [
     role: "Web Developer",
     company: "PT. Torche Indonesia · Bandung, Hybrid",
     points: [
-      "Developed modular backend logic using PHP frameworks, enabling secure CRUD operations and structured database interactions for enterprise asset tracking.",
+      "Develop modular backend logic, secure CRUD operations, and structured database interactions for enterprise asset tracking.",
     ],
+    technologies: ["PHP", "Laravel", "MySQL", "Google Maps API"],
+    highlights: ["Contributed to an inventory web application for PT. KAI Indonesia."],
   },
 ];
 
@@ -346,21 +363,41 @@ function Index() {
           <SectionTitle n="04" title="Experience" />
           <div className="divide-y divide-border border-y border-border">
             {experience.map((e) => (
-              <div key={e.role + e.period} className="grid gap-4 py-8 md:grid-cols-[200px_1fr]">
-                <div className="font-mono text-xs uppercase tracking-widest text-primary">{e.period}</div>
-                <div>
-                  <h3 className="font-display text-3xl tracking-wide md:text-4xl">{e.role}</h3>
-                  <p className="text-sm text-muted-foreground">{e.company}</p>
-                  <ul className="mt-4 space-y-2 text-muted-foreground">
-                    {e.points.map((p) => (
-                      <li key={p} className="flex gap-3">
-                        <span className="text-primary">▸</span>
-                        <span className="min-w-0">{p}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <article key={e.role + e.period} className="py-8">
+                <h3 className="font-display text-3xl tracking-wide md:text-4xl">{e.role}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{e.company}</p>
+                <p className="mt-3 font-mono text-xs uppercase tracking-widest text-primary">{e.period}</p>
+                {"note" in e && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{e.note}</p>}
+                <div className="mt-6 grid gap-8 md:grid-cols-[1.3fr_1fr]">
+                  <div>
+                    <h4 className="font-mono text-xs uppercase text-foreground">Main responsibilities</h4>
+                    <ul className="mt-3 space-y-2 text-muted-foreground">
+                      {e.points.map((point) => (
+                        <li key={point} className="flex gap-3">
+                          <span aria-hidden="true" className="text-primary">▸</span>
+                          <span className="min-w-0">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    {e.technologies.length > 0 && (
+                      <div>
+                        <h4 className="font-mono text-xs uppercase text-foreground">Technologies</h4>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {e.technologies.map((technology) => (
+                            <li key={technology} className="rounded bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{technology}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    <h4 className="mt-6 font-mono text-xs uppercase text-foreground">Selected achievements &amp; projects</h4>
+                    <ul className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                      {e.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
