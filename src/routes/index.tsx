@@ -1,6 +1,12 @@
 import { useEffect } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import portrait from "@/assets/salman-portrait.png.asset.json";
+import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
+import portraitUrl from "@/assets/salman-portrait.png";
+
+// The bundled portrait URL is a path, so a social preview needs a site origin to become
+// absolute. The GitHub Pages workflow supplies one via VITE_SITE_URL; without it the
+// og:image tags are omitted rather than shipped as a relative URL.
+const siteUrl = import.meta.env["VITE_SITE_URL"] as string | undefined;
+const shareImage = siteUrl ? new URL(portraitUrl, siteUrl).href : undefined;
 
 type ProjectFilter = "all" | "real" | "poc";
 
@@ -24,8 +30,12 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: portrait.url },
-      { name: "twitter:image", content: portrait.url },
+      ...(shareImage
+        ? [
+            { property: "og:image", content: shareImage },
+            { name: "twitter:image", content: shareImage },
+          ]
+        : []),
     ],
   }),
   component: Index,
@@ -207,7 +217,11 @@ const filters: [ProjectFilter, string][] = [
 
 function Index() {
   const { type } = Route.useSearch();
-  const active: ProjectFilter = type ?? "all";
+  // The build always renders the unfiltered view (a static file has no request query), so
+  // the first client render has to match it; the ?type= filter is applied once hydration is
+  // done. Same rule on the server: an SSR pass never filters, so both sides agree.
+  const hydrated = useHydrated();
+  const active: ProjectFilter = hydrated ? (type ?? "all") : "all";
   const navigate = useNavigate({ from: "/" });
   const shown = active === "all" ? projects : projects.filter((p) => p.type === active);
   const count = (f: ProjectFilter) => (f === "all" ? projects.length : projects.filter((p) => p.type === f).length);
@@ -283,7 +297,7 @@ function Index() {
           <div className="relative mx-auto w-full max-w-sm">
             <div className="absolute -right-4 -top-4 h-full w-full border-2 border-primary" />
             <img
-              src={portrait.url}
+              src={portraitUrl}
               alt="Portrait of Mochamad Salman Ramadhan"
               width={443}
               height={369}

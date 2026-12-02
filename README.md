@@ -22,3 +22,25 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to GitHub Pages
+
+The site builds to a static bundle GitHub Pages can serve directly: the root route is
+prerendered to `dist/client/index.html` at build time.
+
+1. Push this repository to GitHub.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main`, or run **Deploy to GitHub Pages** manually from the Actions tab.
+
+`.github/workflows/deploy-pages.yml` works out the base path on its own: a project page
+serves from `/<repo>/`, a `<user>.github.io` page from `/`. A custom domain needs no code
+change; add `VITE_SITE_URL` as a workflow environment value if you want an absolute
+`og:image`.
+
+To build with the same settings locally:
+
+```sh
+GITHUB_PAGES=1 BASE_PATH=/<repo>/ VITE_SITE_URL=https://<user>.github.io/<repo> bun run build
+```
+
+Then serve `dist/client/` with any static file server.

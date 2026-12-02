@@ -11,3 +11,4 @@
 - [x] Standardize Experience entries and clarify concurrent TDI assignments while preserving employment dates.
 - [x] Complete the Lazaros technology list with the tools confirmed by Salman.
 - [x] Restore the original full project card list with Real/POC filtering.
+- [x] Make the site buildable and deployable to GitHub Pages as a static export.
