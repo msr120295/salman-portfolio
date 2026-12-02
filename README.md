@@ -29,8 +29,12 @@ The site builds to a static bundle GitHub Pages can serve directly: the root rou
 prerendered to `dist/client/index.html` at build time.
 
 1. Push this repository to GitHub.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. In the repository, open **Settings → Pages**, set **Source** to **Deploy from a branch**, and
+   pick branch **gh-pages** with folder **/(root)**.
 3. Push to `main`, or run **Deploy to GitHub Pages** manually from the Actions tab.
+
+The workflow builds the site and publishes `dist/client` to the `gh-pages` branch with the
+`gh-pages` package, so the branch itself holds the served files.
 
 `.github/workflows/deploy-pages.yml` works out the base path on its own: a project page
 serves from `/<repo>/`, a `<user>.github.io` page from `/`. A custom domain needs no code
@@ -44,3 +48,12 @@ GITHUB_PAGES=1 BASE_PATH=/<repo>/ VITE_SITE_URL=https://<user>.github.io/<repo> 
 ```
 
 Then serve `dist/client/` with any static file server.
+
+To publish from your own machine instead of waiting for the workflow:
+
+```sh
+GITHUB_PAGES=1 BASE_PATH=/<repo>/ VITE_SITE_URL=https://<user>.github.io/<repo> bun run build
+bun run deploy   # gh-pages -d dist/client --dotfiles
+```
+
+That pushes `dist/client` onto the `gh-pages` branch, so it needs write access to the repository.

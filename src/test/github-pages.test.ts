@@ -14,10 +14,14 @@ describe("GitHub Pages deployment", () => {
     expect(config).toMatch(/autoStaticPathsDiscovery:\s*false/);
   });
 
-  it("publishes the prerendered client output from the Pages workflow", () => {
+  it("publishes dist/client to the gh-pages branch from the Pages workflow", () => {
     const workflow = read(".github/workflows/deploy-pages.yml");
     expect(workflow).toMatch(/GITHUB_PAGES:\s*"?1"?/);
-    expect(workflow).toMatch(/path:\s*dist\/client/);
+    expect(workflow).toMatch(/gh-pages -d dist\/client --dotfiles/);
+    expect(workflow).not.toMatch(/upload-pages-artifact|actions\/deploy-pages/);
+
+    const pkg = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
+    expect(pkg.scripts["deploy"]).toMatch(/gh-pages -d dist\/client --dotfiles/);
   });
 
   it("ships the portrait as a bundled file, not a hosted-only asset pointer", () => {

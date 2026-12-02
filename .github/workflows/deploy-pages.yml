@@ -5,17 +5,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Pushing the gh-pages branch needs write access to the repository's contents.
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,19 +48,16 @@ jobs:
           VITE_SITE_URL: ${{ steps.pages.outputs.origin }}
         run: bun run build
 
-      - uses: actions/configure-pages@v5
+      # gh-pages replaces the gh-pages branch contents with dist/client, so Pages can serve
+      # the prerendered site straight from that branch. --dotfiles keeps public/.nojekyll.
+      - name: Publish dist/client to the gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bunx gh-pages -d dist/client --dotfiles \
+            --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
-      - name: Upload the prerendered site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/client
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Show the served address
+        run: echo "Site published from the gh-pages branch at ${{ steps.pages.outputs.origin }}"
