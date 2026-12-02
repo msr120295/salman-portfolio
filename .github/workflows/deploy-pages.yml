@@ -1,0 +1,66 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pushing the gh-pages branch needs write access to the repository's contents.
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # A project page lives under /<repo>/; a <user>.github.io page lives at the root.
+      - name: Resolve the site base path
+        id: pages
+        env:
+          REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          name="${REPOSITORY#*/}"
+          if [ "$name" = "$OWNER.github.io" ] || [ "$name" = "$OWNER" ]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+            echo "origin=https://$OWNER.github.io" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/$name/" >> "$GITHUB_OUTPUT"
+            echo "origin=https://$OWNER.github.io/$name" >> "$GITHUB_OUTPUT"
+          fi
+
+      - run: bun install --frozen-lockfile
+
+      - name: Build static site
+        env:
+          GITHUB_PAGES: "1"
+          BASE_PATH: ${{ steps.pages.outputs.base }}
+          VITE_SITE_URL: ${{ steps.pages.outputs.origin }}
+        run: bun run build
+
+      - name: Verify static site output
+        run: bun run deploy --check
+
+      # The shared deploy script prefers .output/public and falls back to dist/client.
+      # gh-pages publishes the static site; --dotfiles keeps public/.nojekyll.
+      - name: Publish static site to the gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bun run deploy \
+            --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+      - name: Show the served address
+        run: echo "Site published from the gh-pages branch at ${{ steps.pages.outputs.origin }}"
