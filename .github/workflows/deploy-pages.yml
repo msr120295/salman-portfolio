@@ -48,15 +48,18 @@ jobs:
           VITE_SITE_URL: ${{ steps.pages.outputs.origin }}
         run: bun run build
 
-      # gh-pages replaces the gh-pages branch contents with dist/client, so Pages can serve
-      # the prerendered site straight from that branch. --dotfiles keeps public/.nojekyll.
-      - name: Publish dist/client to the gh-pages branch
+      - name: Verify static site output
+        run: bun run deploy --check
+
+      # The shared deploy script prefers .output/public and falls back to dist/client.
+      # gh-pages publishes the static site; --dotfiles keeps public/.nojekyll.
+      - name: Publish static site to the gh-pages branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          bunx gh-pages -d dist/client --dotfiles \
+          bun run deploy \
             --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
       - name: Show the served address

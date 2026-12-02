@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "deploy": "gh-pages -d dist/client --dotfiles"
+    "deploy": "node scripts/deploy-pages.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1",

@@ -31,4 +31,5 @@ use the editor.
 
 - Portfolio content (experience, projects, skills) lives as constant arrays in src/routes/index.tsx; why: single-page site, no CMS needed.
 - Project filter lives in the URL search param ?type=real|poc; why: filtered views are shareable links.
-- The GitHub Pages export is gated on GITHUB_PAGES=1 (see .github/workflows/deploy-pages.yml): it sets Vite's base from BASE_PATH and prerenders the root route into dist/client, then publishes that folder to the gh-pages branch with the gh-pages package; keep app code free of Lovable-hosted asset URLs so that export renders standalone.
+- The GitHub Pages export is gated on GITHUB_PAGES=1: it sets Vite's base from BASE_PATH and prerenders the root route; keep app code free of Lovable-hosted asset URLs so the export renders standalone.
+- Local and CI Pages deployment share scripts/deploy-pages.mjs, which selects .output/public before dist/client and requires index.html before invoking gh-pages; why: Nitro and the Lovable sandbox use different output paths.

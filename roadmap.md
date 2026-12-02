@@ -12,3 +12,4 @@
 - [x] Complete the Lazaros technology list with the tools confirmed by Salman.
 - [x] Restore the original full project card list with Real/POC filtering.
 - [x] Make the site buildable and deployable to GitHub Pages as a static export.
+- [x] Fix GitHub Pages deployment output detection and test both supported output folders.
