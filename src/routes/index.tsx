@@ -273,7 +273,7 @@ function Index() {
               Data Platform Engineer
             </p>
             <p className="mt-3 text-base font-medium leading-relaxed text-foreground sm:text-lg">
-              Infrastructure · DevOps · Distributed Data Systems
+              Infrastructure · Data Platform · Distributed Data Systems
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               I specialize in designing, implementing, and operating enterprise data infrastructure and containerized platforms, covering the complete lifecycle from architecture and deployment to production monitoring and maintenance.
