@@ -315,7 +315,7 @@ function Index() {
           <div className="grid items-start gap-12 md:grid-cols-[1.4fr_1fr]">
             <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                I'm a Data Platform Engineer with a background in software development, infrastructure engineering, and DevOps. Throughout my career, I've transitioned across different engineering disciplines, developing a broad understanding of how applications, infrastructure, and data platforms work together.
+                I'm a Data Platform Engineer with a background in software development, infrastructure engineering, and data platform. Throughout my career, I've transitioned across different engineering disciplines, developing a broad understanding of how applications, infrastructure, and data platforms work together.
               </p>
               <p>
                 My current focus is enterprise data infrastructure and platform operations. I work across the engineering lifecycle, from researching technologies and designing architecture to implementing infrastructure, monitoring production workloads, troubleshooting incidents, and maintaining deployed systems.
